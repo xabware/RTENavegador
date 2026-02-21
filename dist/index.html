@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RTS Navegador</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚔️</text></svg>" />
+  <script type="module" crossorigin src="/assets/index-g-ahhQJ8.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-V5ytkO9z.css">
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MENÚ PRINCIPAL                                         -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="main-menu" class="screen active">
+    <div class="menu-container">
+      <h1>⚔️ RTS Navegador</h1>
+      <p class="subtitle">Estrategia en Tiempo Real</p>
+      <div class="menu-buttons">
+        <button id="btn-new-game" class="btn btn-primary">Nueva Partida</button>
+        <button id="btn-load-game" class="btn">Cargar Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CONFIGURACIÓN DE PARTIDA                               -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="game-setup" class="screen">
+    <div class="setup-container">
+      <h2>Configurar Partida</h2>
+
+      <div class="setup-section">
+        <h3>🗺️ Selección de Mapa</h3>
+        <div id="map-selection" class="selection-grid"></div>
+      </div>
+
+      <div class="setup-section">
+        <h3>� Tamaño del Mapa</h3>
+        <div id="map-size-selector">
+          <button class="size-btn" data-size="120">
+            <span class="size-label">Pequeño</span>
+            <span class="size-detail">120×120</span>
+          </button>
+          <button class="size-btn" data-size="180">
+            <span class="size-label">Mediano</span>
+            <span class="size-detail">180×180</span>
+          </button>
+          <button class="size-btn selected" data-size="240">
+            <span class="size-label">Grande</span>
+            <span class="size-detail">240×240</span>
+          </button>
+          <button class="size-btn" data-size="320">
+            <span class="size-label">Enorme</span>
+            <span class="size-detail">320×320</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h3>�👥 Número de Jugadores</h3>
+        <div id="player-count-selector">
+          <button class="count-btn" data-count="2">2</button>
+          <button class="count-btn" data-count="3">3</button>
+          <button class="count-btn" data-count="4">4</button>
+          <button class="count-btn" data-count="6">6</button>
+          <button class="count-btn" data-count="8">8</button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <h3>🏛️ Tu Civilización</h3>
+        <div id="civ-selection" class="selection-grid"></div>
+      </div>
+
+      <div class="setup-section">
+        <h3>🌍 Parámetros del Terreno</h3>
+        <div class="terrain-params">
+          <div class="param-row">
+            <label for="param-elevation">⛰️ Desnivel</label>
+            <input type="range" id="param-elevation" min="0" max="100" value="50" />
+            <span class="param-value" data-for="param-elevation">50%</span>
+          </div>
+          <div class="param-row">
+            <label for="param-water">💧 Agua</label>
+            <input type="range" id="param-water" min="0" max="100" value="40" />
+            <span class="param-value" data-for="param-water">40%</span>
+          </div>
+          <div class="param-row">
+            <label for="param-forest">🌲 Bosques</label>
+            <input type="range" id="param-forest" min="0" max="100" value="50" />
+            <span class="param-value" data-for="param-forest">50%</span>
+          </div>
+          <div class="param-row">
+            <label for="param-minerals">💎 Minerales</label>
+            <input type="range" id="param-minerals" min="0" max="100" value="50" />
+            <span class="param-value" data-for="param-minerals">50%</span>
+          </div>
+          <div class="param-row">
+            <label for="param-berries">🫐 Alimento silvestre</label>
+            <input type="range" id="param-berries" min="0" max="100" value="50" />
+            <span class="param-value" data-for="param-berries">50%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-buttons">
+        <button id="btn-back-to-menu" class="btn">⬅ Volver</button>
+        <button id="btn-start-game" class="btn btn-primary">🎮 Comenzar Partida</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- PANTALLA DE CARGA                                      -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="loading-screen" class="screen">
+    <div class="loading-container">
+      <h2>⏳ Cargando...</h2>
+      <div class="progress-bar">
+        <div class="progress-fill"></div>
+      </div>
+      <p id="loading-text">Preparando el campo de batalla...</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- CONTENEDOR DEL JUEGO                                   -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="game-container" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- HUD -->
+    <div id="hud">
+      <!-- Barra de recursos -->
+      <div id="resource-bar">
+        <div class="resource">
+          <span class="resource-icon">🌾</span>
+          <span class="resource-value" id="res-food">200</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">🪵</span>
+          <span class="resource-value" id="res-wood">200</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">🪙</span>
+          <span class="resource-value" id="res-gold">100</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">🪨</span>
+          <span class="resource-value" id="res-stone">200</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">👥</span>
+          <span class="resource-value" id="res-pop">0/5</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">⏱️</span>
+          <span class="resource-value" id="game-time">00:00</span>
+        </div>
+      </div>
+
+      <!-- Minimapa -->
+      <div id="minimap-container">
+        <canvas id="minimap-canvas" width="200" height="200"></canvas>
+      </div>
+
+      <!-- Panel de selección -->
+      <div id="selection-panel">
+        <div id="selected-info"></div>
+        <div id="command-buttons"></div>
+      </div>
+    </div>
+
+    <!-- Indicador de modo construcción -->
+    <div id="build-mode-indicator"></div>
+
+    <!-- Caja de selección visual -->
+    <div id="selection-box"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!-- MENÚ DE PAUSA                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <div id="pause-menu" class="screen">
+    <div class="menu-container">
+      <h2>⏸️ Pausa</h2>
+      <div class="menu-buttons">
+        <button id="btn-resume" class="btn btn-primary">▶ Reanudar</button>
+        <button id="btn-save" class="btn">💾 Guardar Partida</button>
+        <button id="btn-load" class="btn">📂 Cargar Partida</button>
+        <button id="btn-quit" class="btn btn-danger">🚪 Salir al Menú</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input oculto para carga de archivos -->
+  <input type="file" id="file-load-input" accept=".json" style="display:none" />
+
+  <!-- Entry point -->
+</body>
+</html>

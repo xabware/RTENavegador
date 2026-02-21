@@ -1,0 +1,1051 @@
+/* ═══════════════════════════════════════════════════════════
+   RTS Navegador - Estilos principales
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Variables ─────────────────────────────────────────── */
+:root {
+  --bg-dark: #0a0e17;
+  --bg-medium: #141b2d;
+  --bg-light: #1e293b;
+  --bg-card: #1a2332;
+  --accent-gold: #f0c040;
+  --accent-gold-hover: #ffd700;
+  --accent-red: #e94560;
+  --accent-blue: #3b82f6;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border-color: #2d3a4f;
+  --success: #22c55e;
+  --danger: #ef4444;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --radius: 8px;
+  --radius-lg: 12px;
+}
+
+/* ── Reset ─────────────────────────────────────────────── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-primary);
+  user-select: none;
+}
+
+/* ── Pantallas (Screens) ──────────────────────────────── */
+.screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: none;
+  z-index: 10;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* ── Menú Principal ───────────────────────────────────── */
+#main-menu {
+  background: linear-gradient(135deg, var(--bg-dark) 0%, #0f1a2e 50%, #1a0e2e 100%);
+  justify-content: center;
+  align-items: center;
+}
+
+.menu-container {
+  text-align: center;
+  padding: 3rem;
+  background: var(--bg-medium);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+  min-width: 400px;
+}
+
+.menu-container h1 {
+  font-size: 3rem;
+  background: linear-gradient(135deg, var(--accent-gold), #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+  letter-spacing: 2px;
+}
+
+.menu-container .subtitle {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 2rem;
+}
+
+.menu-container h2 {
+  font-size: 2rem;
+  color: var(--accent-gold);
+  margin-bottom: 2rem;
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Botones ──────────────────────────────────────────── */
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border: 2px solid var(--accent-gold);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--accent-gold);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.btn:hover,
+.btn.pl-hover {
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 16px rgba(240, 192, 64, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--accent-gold);
+  color: var(--bg-dark);
+}
+
+.btn-primary:hover {
+  background: var(--accent-gold-hover);
+  box-shadow: 0 4px 20px rgba(240, 192, 64, 0.4);
+}
+
+.btn-danger {
+  border-color: var(--accent-red);
+  color: var(--accent-red);
+}
+
+.btn-danger:hover {
+  background: var(--accent-red);
+  color: white;
+}
+
+.btn-small {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* ── Configuración de Partida ─────────────────────────── */
+#game-setup {
+  background: rgba(10, 14, 23, 0.95);
+  justify-content: center;
+  align-items: center;
+  overflow-y: auto;
+}
+
+.setup-container {
+  background: var(--bg-medium);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  max-width: 900px;
+  width: 90%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow);
+}
+
+.setup-container h2 {
+  text-align: center;
+  color: var(--accent-gold);
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.setup-section {
+  margin-bottom: 1.5rem;
+}
+
+.setup-section h3 {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* ── Grid de selección ─────────────────────────────────── */
+.selection-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.selection-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.selection-card:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(240, 192, 64, 0.15);
+}
+
+.selection-card.selected {
+  border-color: var(--accent-gold);
+  background: rgba(240, 192, 64, 0.1);
+  box-shadow: 0 0 0 1px var(--accent-gold);
+}
+
+.selection-card .card-icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.selection-card .card-title {
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.selection-card .card-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+/* ── Selector de jugadores ─────────────────────────────── */
+#map-size-selector {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.size-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 60px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  gap: 2px;
+}
+
+.size-btn .size-label {
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.size-btn .size-detail {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.size-btn:hover {
+  border-color: var(--accent-gold);
+}
+
+.size-btn.selected {
+  border-color: var(--accent-gold);
+  background: rgba(240, 192, 64, 0.15);
+  color: var(--accent-gold);
+}
+
+.size-btn.selected .size-detail {
+  color: var(--accent-gold);
+}
+
+#player-count-selector {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.count-btn {
+  width: 50px;
+  height: 50px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.count-btn:hover {
+  border-color: var(--accent-gold);
+}
+
+.count-btn.selected {
+  border-color: var(--accent-gold);
+  background: rgba(240, 192, 64, 0.15);
+  color: var(--accent-gold);
+}
+
+/* ── Parámetros de terreno ─────────────────────────────── */
+.terrain-params {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.param-row {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.param-row label {
+  min-width: 150px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.param-row input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--bg-card);
+  outline: none;
+}
+
+.param-row input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: 2px solid var(--bg-dark);
+  box-shadow: 0 0 4px rgba(240, 192, 64, 0.4);
+}
+
+.param-row input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-gold);
+  cursor: pointer;
+  border: 2px solid var(--bg-dark);
+}
+
+.param-value {
+  min-width: 36px;
+  font-size: 0.85rem;
+  color: var(--accent-gold);
+  font-weight: 600;
+  text-align: right;
+}
+
+.setup-buttons {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2rem;
+  gap: 1rem;
+}
+
+/* ── Pantalla de carga ─────────────────────────────────── */
+#loading-screen {
+  background: var(--bg-dark);
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-container {
+  text-align: center;
+}
+
+.loading-container h2 {
+  color: var(--accent-gold);
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+}
+
+.progress-bar {
+  width: 300px;
+  height: 6px;
+  background: var(--bg-light);
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), #ff8c00);
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+#loading-text {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ── Contenedor del juego ──────────────────────────────── */
+#game-container {
+  flex-direction: column;
+  z-index: 1;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ── HUD ───────────────────────────────────────────────── */
+#hud {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#hud > * {
+  pointer-events: auto;
+}
+
+/* ── Barra de recursos ─────────────────────────────────── */
+#resource-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.95), rgba(10, 14, 23, 0.85));
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  padding: 0 1rem;
+  gap: 1.5rem;
+  font-size: 0.9rem;
+}
+
+.resource {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.resource-icon {
+  font-size: 1.1rem;
+}
+
+.resource-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+}
+
+/* ── Minimapa ──────────────────────────────────────────── */
+#minimap-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 220px;
+  height: 220px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 0 var(--radius) 0 0;
+}
+
+#minimap-canvas {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+/* ── Panel de selección ────────────────────────────────── */
+#selection-panel {
+  position: absolute;
+  bottom: 0;
+  left: 220px;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(180deg, rgba(10, 14, 23, 0.9), rgba(10, 14, 23, 0.95));
+  border-top: 1px solid var(--border-color);
+  display: flex;
+}
+
+#selected-info {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.4rem;
+  overflow-y: auto;
+}
+
+.entity-portrait {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--border-color);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  position: relative;
+  background: var(--bg-card);
+}
+
+.entity-portrait:hover {
+  border-color: var(--accent-gold);
+}
+
+.entity-portrait .health-mini {
+  position: absolute;
+  bottom: 2px;
+  left: 2px;
+  right: 2px;
+  height: 3px;
+  background: var(--bg-dark);
+  border-radius: 2px;
+}
+
+.entity-portrait .health-mini-fill {
+  height: 100%;
+  background: var(--success);
+  border-radius: 2px;
+  transition: width 0.3s;
+}
+
+/* Panel de info de entidad individual */
+.single-entity-info {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.single-entity-info .entity-icon {
+  font-size: 2rem;
+  min-width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card);
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+}
+
+.single-entity-info .entity-details {
+  flex: 1;
+}
+
+.single-entity-info .entity-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.15rem;
+}
+
+.entity-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* ── Panel de comandos ─────────────────────────────────── */
+#command-buttons {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Tab bar */
+.cmd-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--border-color);
+  flex-shrink: 0;
+}
+
+.cmd-tab {
+  flex: 1;
+  padding: 0.3rem 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--bg-dark);
+  color: var(--text-muted);
+  border: none;
+  border-right: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.cmd-tab:last-child {
+  border-right: none;
+}
+
+.cmd-tab:hover {
+  color: var(--text-primary);
+  background: var(--bg-light);
+}
+
+.cmd-tab.active {
+  color: var(--accent-gold);
+  background: var(--bg-medium);
+  border-bottom: 2px solid var(--accent-gold);
+}
+
+/* Tab content (grid of buttons) */
+.cmd-tab-content {
+  flex: 1;
+  display: none;
+  padding: 0.4rem;
+  overflow-y: auto;
+}
+
+.cmd-tab-content.active {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.35rem;
+  align-content: start;
+}
+
+/* When no tabs (e.g. building training), direct grid */
+.cmd-no-tabs {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.35rem;
+  align-content: start;
+  padding: 0.4rem;
+  overflow-y: auto;
+}
+
+.cmd-btn {
+  width: 100%;
+  min-height: 56px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  gap: 0.15rem;
+  padding: 0.3rem 0.2rem;
+}
+
+.cmd-btn .cmd-icon {
+  font-size: 1.7rem;
+}
+
+.cmd-btn .cmd-label {
+  line-height: 1.1;
+  text-align: center;
+  word-break: break-word;
+}
+
+.cmd-btn:hover,
+.cmd-btn.pl-hover {
+  border-color: var(--accent-gold);
+  background: rgba(240, 192, 64, 0.1);
+}
+
+.cmd-btn:active,
+.cmd-btn.pl-hover:active {
+  transform: scale(0.95);
+}
+
+.cmd-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Cola de producción ────────────────────────────────── */
+.train-queue-container {
+  margin-top: 0.5rem;
+  width: 100%;
+}
+
+.train-current {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.train-current-icon {
+  font-size: 1.4rem;
+  min-width: 28px;
+  text-align: center;
+}
+
+.train-current-name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 60px;
+}
+
+.train-queue {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+}
+
+.train-queue-item {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  position: relative;
+  cursor: default;
+  transition: border-color 0.2s;
+}
+
+.train-queue-item:hover {
+  border-color: var(--accent-gold);
+}
+
+/* ── Production / Construction Progress Bar ────────────── */
+.production-bar-container {
+  flex: 1;
+  height: 18px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  min-width: 100px;
+}
+
+.production-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-gold), #ff8c00);
+  border-radius: 3px;
+  transition: width 0.15s linear;
+}
+
+.production-bar-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  pointer-events: none;
+}
+
+/* ── Construction progress in selection panel ──────────── */
+.construction-progress {
+  margin-top: 0.4rem;
+  width: 100%;
+}
+
+.construction-label {
+  font-size: 0.75rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+
+/* ── Entity Health Bar (selection panel) ───────────────── */
+.entity-health-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.2rem;
+  width: 100%;
+  cursor: default;
+}
+
+.entity-health-bar {
+  flex: 1;
+  height: 6px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 0.2rem;
+  cursor: default;
+}
+
+.entity-health-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.2s ease, background 0.3s;
+}
+
+.entity-health-text {
+  display: inline;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-left: 0.4rem;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* ── Building / Resource info in selection ──────────────── */
+.building-info,
+.resource-info {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.building-info span,
+.resource-info span {
+  cursor: default;
+}
+
+/* ── Menú de pausa ─────────────────────────────────────── */
+#pause-menu {
+  background: rgba(0, 0, 0, 0.7);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(4px);
+}
+
+/* ── Selección (box select) ────────────────────────────── */
+#selection-box {
+  position: fixed;
+  border: 1px solid rgba(100, 200, 255, 0.8);
+  background: rgba(100, 200, 255, 0.15);
+  pointer-events: none;
+  z-index: 50;
+  display: none;
+}
+
+/* ── Modo construcción ─────────────────────────────────── */
+#build-mode-indicator {
+  position: fixed;
+  top: 44px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(240, 192, 64, 0.9);
+  color: var(--bg-dark);
+  padding: 0.4rem 1.2rem;
+  border-radius: var(--radius);
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: none;
+  z-index: 50;
+}
+
+/* ── Scrollbar personalizado ───────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ── Tooltip ───────────────────────────────────────────── */
+.tooltip {
+  position: fixed;
+  background: var(--bg-medium);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius);
+  padding: 0.5rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  z-index: 200;
+  pointer-events: none;
+  max-width: 250px;
+  box-shadow: var(--shadow);
+}
+
+.tooltip .cost-info {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+  color: var(--text-secondary);
+}
+
+.tooltip .cost-item {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+/* ── Game Tooltip (rich) ───────────────────────────────── */
+.game-tooltip {
+  position: fixed;
+  background: linear-gradient(180deg, rgba(20, 27, 45, 0.98), rgba(10, 14, 23, 0.98));
+  border: 1px solid var(--accent-gold);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  z-index: 300;
+  pointer-events: none;
+  max-width: 280px;
+  min-width: 120px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6), 0 0 10px rgba(240, 192, 64, 0.1);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.game-tooltip .tip-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--accent-gold);
+  margin-bottom: 0.3rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.25rem;
+}
+
+.game-tooltip .tip-cost {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0.3rem 0;
+  flex-wrap: wrap;
+}
+
+.game-tooltip .tip-cost-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.4rem;
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.game-tooltip .tip-stats {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin: 0.2rem 0;
+}
+
+.game-tooltip .tip-stats div {
+  padding: 0.05rem 0;
+}
+
+.game-tooltip .tip-time {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+.game-tooltip .tip-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-top: 0.15rem;
+}
+
+/* ── Animaciones ───────────────────────────────────────── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.screen.active .menu-container,
+.screen.active .setup-container,
+.screen.active .loading-container {
+  animation: fadeIn 0.3s ease;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .selection-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  }
+
+  #selection-panel {
+    height: 140px;
+  }
+
+  #minimap-container {
+    width: 160px;
+    height: 160px;
+  }
+
+  #selection-panel {
+    left: 160px;
+  }
+
+  #command-buttons {
+    flex: 1;
+  }
+}
